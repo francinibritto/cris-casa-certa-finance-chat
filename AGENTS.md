@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- All financial data goes through `FinanceProvider` (`src/services/finance/`), chosen only in `provider.server.ts`. Why: stage 2 swaps the demo data for a Plaid backend without touching chat or UI.
+- Every amount is computed in `queries.ts` and formatted by `format.ts`; the model only picks read-only tools and explains results. Why: the model must not do arithmetic or invent figures.
+- The server re-runs past tool calls from their parameters and never trusts results sent by the browser. Why: conversations live in `localStorage`.
+- When the AI gateway fails before any output, `cris-local.ts` answers with fixed rules over the same queries, labelled as automatic. Why: the demo must work without AI credits.
