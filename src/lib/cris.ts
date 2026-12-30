@@ -21,7 +21,7 @@ export const TOOL_TITLES = {
   consultar_saldos: "Consulta de saldos",
   listar_transacoes: "Consulta de transações",
   gastos_por_categoria: "Consulta de gastos",
-  resumir_movimentacoes: "Consulta de movimentações",
+  resumir_movimentacoes: "Consulta do resumo",
 } as const;
 
 export type ToolName = keyof typeof TOOL_TITLES;

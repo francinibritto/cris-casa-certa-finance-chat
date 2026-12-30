@@ -110,7 +110,11 @@ function ChatMessage({ message }: { message: CrisMessage }) {
       <MessageContent className="w-full gap-3">
         {message.parts.map((part, index) => {
           if (isTextUIPart(part)) {
-            return <MessageResponse key={index}>{part.text}</MessageResponse>;
+            return (
+              <MessageResponse key={index}>
+                {part.text.replaceAll("US$ ", "US$\u00a0")}
+              </MessageResponse>
+            );
           }
           if (part.type === "data-semIA") {
             return (
